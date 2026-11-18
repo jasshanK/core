@@ -1,4 +1,4 @@
-{ pkgs, pkgsUnstable, ... }:
+{ pkgs, pkgsUnstable, inputs, ... }:
 {
   home.packages = (with pkgs; [
    # fundamentals
@@ -51,7 +51,19 @@
    (pkgs.writeShellScriptBin "media-obs" "exec ${pkgs.obs-studio}/bin/obs \"$@\"")
    (pkgs.writeShellScriptBin "media-pointer" "exec ${pkgs.gromit-mpx}/bin/gromit-mpx \"$@\"")
    (pkgs.writeShellScriptBin "settings-disks" "exec ${pkgs.gnome-disk-utility}/bin/gnome-disks \"$@\"")
- ]) ++ (with pkgsUnstable; [
+ ]) ++ [
+   # pinned to 1.9.4 (pre-2.0): nixos-25.05's package recipe, built against the
+   # current pkgs so glibc matches the system's mesa (otherwise GLX fails to init)
+   # - p11-kit: gnutls' pkg-config file requires it
+   # - drop qt_add_lupdate: called before the target exists, breaks with newer Qt (dev-only translation tooling)
+   ((pkgs.callPackage "${inputs.nixpkgs-rpi-imager}/pkgs/by-name/rp/rpi-imager/package.nix" { })
+    .overrideAttrs (old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.p11-kit ];
+      postPatch = (old.postPatch or "") + ''
+        sed -i '/^qt_add_lupdate(/d' CMakeLists.txt
+      '';
+    }))
+ ] ++ (with pkgsUnstable; [
    easyeda2kicad
    stm32cubemx
    rkdeveloptool

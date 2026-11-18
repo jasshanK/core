@@ -77,5 +77,18 @@
 
   networking.firewall.allowedUDPPorts = [ 8888 8889 8851 8850 ];
 
+  services.openssh = {
+      enable = true;
+      openFirewall = true;
+      settings = {
+          PasswordAuthentication = true;
+          KbdInteractiveAuthentication = false;
+          PermitRootLogin = "no";
+          AllowUsers = [ "jasshank" ];
+          MaxAuthTries = 3;
+          PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+      };
+  };
+
   system.stateVersion = "25.11";
 }

@@ -10,6 +10,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # nixos-25.05 ships rpi-imager 1.9.4 (pre-2.0)
+    nixpkgs-rpi-imager.url = "github:nixos/nixpkgs/nixos-25.05";
+
     herdr.url = "github:herdrdev/herdr/v0.9.4";
 
     firefox-addons = {
