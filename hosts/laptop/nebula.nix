@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  services.nebula.networks.mynetwork = {
+  services.nebula.networks.network = {
     enable = true;
 
     ca = /var/lib/nebula/ca.crt;

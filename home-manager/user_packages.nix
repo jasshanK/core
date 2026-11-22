@@ -16,15 +16,10 @@
    kicad
 
    # comms
-   vesktop
    slack
    telegram-desktop
 
    # general apps
-   zotero
-   evince
-   drawio
-   obsidian
    onlyoffice-desktopeditors
 
    vscode-fhs
@@ -44,7 +39,6 @@
 
    (pkgs.writeShellScriptBin "browser" "exec ${pkgs.firefox}/bin/firefox \"$@\"")
    (pkgs.writeShellScriptBin "telegram" "exec ${pkgs.telegram-desktop}/bin/Telegram \"$@\"")
-   (pkgs.writeShellScriptBin "discord" "exec ${pkgs.vesktop}/bin/vesktop \"$@\"")
    (pkgs.writeShellScriptBin "pdf-reader" "exec ${pkgs.evince}/bin/evince \"$@\"")
    (pkgs.writeShellScriptBin "media-player" "exec ${pkgs.vlc}/bin/vlc \"$@\"")
    (pkgs.writeShellScriptBin "media-audio" "exec ${pkgs.audacity}/bin/audacity \"$@\"")
@@ -68,5 +62,6 @@
    stm32cubemx
    rkdeveloptool
    prusa-slicer
+   discord
  ]);
 }

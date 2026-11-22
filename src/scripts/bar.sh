@@ -27,13 +27,13 @@ battery() {
     batt_colour=$white
     icon=
 
-    if [ -z $(ls -A /sys/class/power_supply/) ]; then
+    if [ -z "$(ls -A /sys/class/power_supply/)" ]; then
         icon=" "
         capacity=" "
         symbol=" "
     else
-        capacity="$(cat /sys/class/power_supply/BAT1/capacity)"
-        status="$(cat /sys/class/power_supply/BAT1/status)"
+        capacity="$(cat /sys/class/power_supply/BAT*/capacity)"
+        status="$(cat /sys/class/power_supply/BAT*/status)"
 
         case $status in
             "Not charging") symbol="-";;
@@ -54,31 +54,71 @@ battery() {
 }
 
 network() {
-    is_connected=0
+    eth_icon="󰈀"
+    wifi_up_icon="󰤨"
+    wifi_down_icon="󰤭"
+    vpn_icon="󰒘"
+    active=""
 
-    case "$(cat /sys/class/net/en*/operstate 2>/dev/null)" in
-	    up) 
-            is_connected=1
+    has_ipv4() {
+        ip -4 -o addr show dev "$1" 2>/dev/null | grep -q "inet "
+    }
 
-            printf "^c$white^ 󰤨  ^d^%s" " ^c$white^Ethernet "
-            ;;
-    esac
+    # Ethernet
+    for iface in /sys/class/net/en* /sys/class/net/eth*; do
+        [ -e "$iface" ] || continue
+        read -r state < "$iface/operstate" 2>/dev/null || continue
+        if [ "$state" = "up" ]; then
+            name="${iface##*/}"
+            entry="^c$white^ $eth_icon  ^d^^c$white^$name"
+            active="${active:+$active }$entry"
+        fi
+    done
 
+    # Wi-Fi
+    for iface in /sys/class/net/wl*; do
+        [ -e "$iface" ] || continue
+        read -r state < "$iface/operstate" 2>/dev/null || continue
+        if [ "$state" = "up" ]; then
+            dev="${iface##*/}"
+            ssid=""
+            if command -v nmcli >/dev/null 2>&1; then
+                ssid="$(nmcli -t -f name,device connection show --active 2>/dev/null |
+                    awk -F: -v d="$dev" '$2 == d && $1 != "" { print $1; exit }')"
+            fi
+            [ -z "$ssid" ] && ssid="$dev"
+            entry="^c$white^ $wifi_up_icon  ^d^^c$white^$ssid"
+            active="${active:+$active }$entry"
+        fi
+    done
 
-    case "$(cat /sys/class/net/wl*/operstate 2>/dev/null)" in
-        up) 
-            is_connected=1
+    # Nebula (e.g., nebula.network)
+    for iface in /sys/class/net/nebula*; do
+        [ -e "$iface" ] || continue
+        name="${iface##*/}"
+        if has_ipv4 "$name"; then
+            label="${name%%.*}"
+            entry="^c$white^ $vpn_icon  ^d^^c$white^$label"
+            active="${active:+$active }$entry"
+        fi
+    done
 
-            ssid="$(nmcli -t -f name,device connection show --active | grep -v -e lo -e Wired | cut -d\: -f 1 | cut -d' ' -f 1)"
+    # Tailscale (e.g., tailscale0)
+    for iface in /sys/class/net/tailscale*; do
+        [ -e "$iface" ] || continue
+        name="${iface##*/}"
+        if has_ipv4 "$name"; then
+            entry="^c$white^ $vpn_icon  ^d^^c$white^tailscale"
+            active="${active:+$active }$entry"
+        fi
+    done
 
-            printf "^c$white^ 󰤨  ^d^%s" " ^c$white^$ssid" 
-            ;;
-    esac
-
-    if [ $is_connected == 0 ]; then 
-        printf "^c$white^ 󰤭  ^d^%s" 
+    if [ -n "$active" ]; then
+        printf "%s " "$active"
+    else
+        printf "^c$white^ $wifi_down_icon  ^d^"
     fi
-} 
+}
 
 clock() {
 	printf "^c$white^ $(date '+%d/%m')  "

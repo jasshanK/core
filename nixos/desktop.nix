@@ -58,10 +58,16 @@
     description = "service for dwm status bar";
     wantedBy = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
-    path = [ pkgs.xorg.xsetroot pkgs.alsa-utils pkgs.networkmanager ];
+    path = with pkgs; [
+      xsetroot
+      alsa-utils
+      networkmanager
+      gawk
+      iproute2
+    ];
     serviceConfig = {
       Type="simple";
-      passEnvironment = "DISPLAY";
+      PassEnvironment = "DISPLAY";
       ExecStart = "/home/jasshank/core/src/scripts/bar.sh";
       Restart = "on-failure";
     };
@@ -69,7 +75,6 @@
 
   environment.systemPackages = with pkgs; [
     dmenu
-
     alsa-utils
   ];
 }
