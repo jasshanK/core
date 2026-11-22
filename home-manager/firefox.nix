@@ -1,4 +1,4 @@
-{ config, inputs, pkgs, ... }:
+{ inputs, pkgs, ... }:
 let 
   pkgsUnstable = import <nixpkgs-unstable> {
     config.allowUnfree = true;
@@ -7,6 +7,7 @@ in
 {
   programs.firefox = {
     enable = true;
+    configPath = ".mozilla/firefox";
     profiles.carboncopy = {
       settings = {
         "darkmode" = true;

@@ -9,6 +9,7 @@
     ./syncthing.nix
     ./filesystem.nix
     ./nebula.nix
+    ./llama-cpp.nix
     ./../../nixos/virtualisation.nix
     ./../../nixos/editor.nix
     ./../../nixos/fonts.nix

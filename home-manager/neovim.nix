@@ -23,6 +23,9 @@ in
     viAlias = true;
     vimAlias = true;
 
+    withPython3 = false;
+    withRuby = false;
+
     extraConfig = ''
         luafile /home/jasshank/core/src/neovim/settings.lua
         luafile /home/jasshank/core/src/neovim/treesitter.lua

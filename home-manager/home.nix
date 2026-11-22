@@ -28,6 +28,7 @@
 
   xdg.userDirs = {
     enable = true;
+    setSessionVariables = false;
     desktop = "/home/jasshank/defaults/Desktop";
     documents = "/home/jasshank/defaults/Documents";
     download = "/home/jasshank/defaults/Downloads";
@@ -42,6 +43,7 @@
 
   gtk = {
     enable = true;
+    gtk4.theme = null;
     theme = {
       name = "Colloid-Dark";
       package = pkgs.colloid-gtk-theme;
