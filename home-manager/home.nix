@@ -1,6 +1,6 @@
 {
   pkgs,
-  pkgsUnstable,
+  config,
   ...
 }:
 {
@@ -58,7 +58,12 @@
     settings.user = {
       name = "jasshanK";
       email = "jasshank@gmail.com";
+      signingkey = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+      gpg.format = "ssh";
+      commit.gpgsign = true;
+      tag.gpgsign = true;
     };
+
     lfs.enable = true;
   };
 

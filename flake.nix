@@ -58,6 +58,11 @@
 
         modules = [ ./hosts/cube/configuration.nix ];
       };
+      paddy = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs system pkgsUnstable; };
+
+        modules = [ ./hosts/paddy/configuration.nix ];
+      };
     };
   };
 }

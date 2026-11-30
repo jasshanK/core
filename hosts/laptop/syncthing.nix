@@ -16,11 +16,14 @@
           "cube" = { 
             id = "2XFBDKJ-FUIVJHU-667BKO5-DOUDLBK-TIAIBMY-7HE5APC-3VIEQUL-QC6SCQA";
           };
+          "paddy" = {
+              id = "7WASFLL-GCRWCXH-TAHIVQ2-Q4XJF7I-LSLMDRE-IZQQHLQ-E4SLD52-W7R32AE";
+          };
         };
         folders = {
           "Notes" = {
             path = "/home/jasshank/notes";
-            devices = [ "desktop" "mobile" "cube" ];
+            devices = [ "desktop" "mobile" "cube" "paddy" ];
           };
           "Projects" = {
             path = "/home/jasshank/proj";
@@ -28,11 +31,11 @@
           };
           "Work" = {
             path = "/home/jasshank/work";
-            devices = [ "desktop" "cube" ];
+            devices = [ "desktop" "cube" "paddy" ];
           };
           "Documents" = {
             path = "/home/jasshank/defaults/Documents/";
-            devices = [ "desktop" "cube" ];
+            devices = [ "desktop" "cube" "paddy" ];
           };
         };
       };
