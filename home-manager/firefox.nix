@@ -1,9 +1,4 @@
 { inputs, pkgs, ... }:
-let 
-  pkgsUnstable = import <nixpkgs-unstable> {
-    config.allowUnfree = true;
-  };
-in
 {
   programs.firefox = {
     enable = true;

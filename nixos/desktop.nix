@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
@@ -7,34 +7,25 @@
     enable = true;
     xkb.layout = "us";
 
-    desktopManager = {
-      xterm.enable = false;
-      xfce = {
-        enable = true;
-        noDesktop = true;
-        enableXfwm = false; 
-      };
+    desktopManager.xterm.enable = false;
+
+    displayManager.startx = {
+      enable = true;
+      generateScript = true;
     };
 
-    displayManager = {
-      lightdm = {
-        enable = true;
-        greeters.slick = {
-          enable = true;
-          theme.name = "Colloid-Dark";
-        };
-      };
+    windowManager.dwm = {
+      enable = true;
+      extraSessionCommands = ''
+        ${pkgs.autorandr}/bin/autorandr --change
+      '';
     };
-
-    windowManager.dwm.enable = true;
   };
 
-  environment.xfce.excludePackages = [ pkgs.xfce4-notifyd ];
-
-  services.displayManager = {
-    defaultSession = "xfce+dwm";
-  };
-
+  programs.slock.enable = true;
+  # Home Manager's dconf activation needs the dconf D-Bus service.
+  programs.dconf.enable = true;
+  services.autorandr.enable = true;
   services.gnome.gnome-keyring.enable = true;
 
   # DWM and dmenu custom build
@@ -57,10 +48,11 @@
     enable = true;
     description = "service for dwm status bar";
     wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     path = with pkgs; [
       xsetroot
-      alsa-utils
+      config.services.pipewire.wireplumber.package
       networkmanager
       gawk
       iproute2
@@ -76,6 +68,10 @@
   environment.systemPackages = with pkgs; [
     dmenu
     alsa-utils
+    (writeShellApplication {
+      name = "screenshot-menu";
+      runtimeInputs = [ coreutils dmenu libnotify maim xclip xdg-user-dirs xdotool ];
+      text = builtins.readFile ../src/scripts/screenshot-menu.sh;
+    })
   ];
 }
-

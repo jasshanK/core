@@ -23,7 +23,6 @@
    onlyoffice-desktopeditors
 
    vscode-fhs
-   claude-code
 
    qbittorrent
 
@@ -63,5 +62,6 @@
    rkdeveloptool
    prusa-slicer
    discord
+   opencode
  ]);
 }

@@ -1,8 +1,31 @@
 {
   pkgs,
   config,
+  lib,
+  inputs,
   ...
 }:
+let
+  hideOpenCodeSidebar = pkgs.writeShellApplication {
+    name = "hide-opencode-sidebar";
+    runtimeInputs = [ pkgs.coreutils pkgs.jq ];
+    text = ''
+      cliConfig=$1
+      if [[ -f "$cliConfig" ]] && jq -e '.session.sidebar == "hide"' "$cliConfig" >/dev/null; then
+        exit 0
+      fi
+
+      tmp=$(mktemp "$cliConfig.XXXXXX")
+      trap 'rm -f -- "$tmp"' EXIT
+      if [[ -f "$cliConfig" ]]; then
+        jq '.session.sidebar = "hide"' "$cliConfig" > "$tmp"
+      else
+        jq -n '.session.sidebar = "hide"' > "$tmp"
+      fi
+      mv -T -- "$tmp" "$cliConfig"
+    '';
+  };
+in
 {
   imports = [
     ./neovim.nix
@@ -39,6 +62,36 @@
   };
 
   programs.home-manager.enable = true;
+
+  xdg.configFile."herdr/config.toml".text = ''
+    onboarding = false
+
+    [ui]
+    tab_bar_position = "bottom"
+
+    [ui.sidebar.agents]
+    rows = [["state_icon", "workspace", "tab"], ["agent", "state_text"]]
+
+    [ui.sidebar.spaces]
+    rows = [["state_icon", "workspace"], ["branch", "git_status"]]
+
+    [ui.toast]
+    delivery = "system"
+
+    [ui.sound]
+    enabled = true
+  '';
+
+  # Herdr 0.9.4 installs into ~/.config/opencode and merges existing preferences.
+  home.activation.herdrOpenCode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg "${config.home.homeDirectory}/.config/opencode"}
+    run ${lib.getExe inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default} integration install opencode
+  '';
+
+  # Keep cli.json writable so OpenCode can still toggle the sidebar.
+  home.activation.openCodeSidebar = lib.hm.dag.entryAfter [ "herdrOpenCode" ] ''
+    run ${lib.getExe hideOpenCodeSidebar} ${lib.escapeShellArg "${config.home.homeDirectory}/.config/opencode/cli.json"}
+  '';
 
   gtk = {
     enable = true;

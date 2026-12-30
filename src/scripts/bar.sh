@@ -12,12 +12,7 @@ delimiter() {
 }
 
 sound() {
-    mute="$(amixer get Master | tail -2 | grep -c "\[on\]" || "2")"
-
-    case $mute in 
-        "0") printf "^c$white^ 󰖁 ^d^" ;;
-        "2") printf "^c$white^ 󰕾 ^d^" ;;
-    esac
+    printf "^c%s^ %s ^d^" "$white" "$("${0%/*}/audio.sh" status)"
 }
 
 battery() {

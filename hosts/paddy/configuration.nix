@@ -12,6 +12,7 @@
     ./../../nixos/fonts.nix
     ./../../nixos/user.nix
     ./../../nixos/desktop.nix
+    ./../../nixos/opencode.nix
     ./../../nixos/system_packages.nix
     ./../../nixos/steam.nix
     ./../../nixos/udev_rules.nix

@@ -30,6 +30,7 @@
     alacritty
     starship 
     xclip
+    xrandr
 
     fzf
     busybox 
@@ -38,9 +39,9 @@
     nmap
 
     inputs.herdr.packages.${system}.default
+    libnotify # Herdr's Linux desktop notifications use notify-send.
 
     (pkgs.writeShellScriptBin "settings-sound" "exec ${pkgs.pavucontrol}/bin/pavucontrol \"$@\"")
     (pkgs.writeShellScriptBin "settings-bluetooth" "exec ${pkgs.blueman}/bin/blueman-manager \"$@\"")
-    (pkgs.writeShellScriptBin "settings-display" "exec ${pkgs.xfce4-settings}/bin/xfce4-display-settings \"$@\"")
   ];
 }

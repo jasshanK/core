@@ -15,11 +15,10 @@ function powermenu {
     elif [ "$selection" = "suspend" ]; then 
         systemctl suspend
     elif [ "$selection" = "lock" ]; then 
-        xflock4
+        slock
     elif [ "$selection" = "cancel" ]; then 
         return
     fi
 }
 
 powermenu
-

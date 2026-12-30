@@ -32,6 +32,27 @@
     };
   };
 
+  services.openssh = {
+    enable = true;
+    startWhenNeeded = false;
+    openFirewall = false;
+    listenAddresses = [{ addr = "192.168.252.3"; port = 22; }];
+    authorizedKeysInHomedir = true;
+
+    settings = {
+      AuthenticationMethods = "publickey";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "jasshank" ];
+    };
+  };
+
+  systemd.services.sshd = {
+    wants = [ "nebula@network.service" ];
+    after = [ "nebula@network.service" ];
+  };
+
+  networking.firewall.interfaces."nebula.network".allowedTCPPorts = [ 22 8080 ];
   networking.firewall.allowedUDPPorts = [ 4242 ];
 }
-

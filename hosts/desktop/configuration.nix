@@ -9,12 +9,13 @@
     ./syncthing.nix
     ./filesystem.nix
     ./nebula.nix
-    ./llama-cpp.nix
+    ./strata.nix
     ./../../nixos/virtualisation.nix
     ./../../nixos/editor.nix
     ./../../nixos/fonts.nix
     ./../../nixos/user.nix
     ./../../nixos/desktop.nix
+    ./../../nixos/opencode.nix
     ./../../nixos/system_packages.nix
     ./../../nixos/steam.nix
     ./../../nixos/udev_rules.nix

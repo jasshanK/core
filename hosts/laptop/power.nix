@@ -6,6 +6,12 @@
   powerManagement.enable = true;
   powerManagement.cpuFreqGovernor = "schedutil";
 
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
+  };
+
   services.auto-cpufreq.enable = true;
   services.auto-cpufreq.settings = {
     battery = {

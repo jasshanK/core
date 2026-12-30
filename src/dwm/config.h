@@ -57,10 +57,17 @@ static const Layout layouts[] = {
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_black, "-nf", col_white, "-sb", col_white, "-sf", col_black, NULL };
+static const char *audiomenucmd[] = {
+	"/home/jasshank/core/src/scripts/audio.sh", "pick", "-fn", dmenufont,
+	"-nb", col_black, "-nf", col_white, "-sb", col_white, "-sf", col_black, NULL
+};
 static const char *termcmd[]  = { "alacritty", NULL };
 static const char *browsercmd[] = { "firefox", NULL };
 static const char *powermenucmd[] = { "/home/jasshank/core/src/scripts/powermenu.sh", NULL };
-static const char *websearchcmd[] = { "/home/jasshank/core/src/scripts/web.sh", NULL };
+static const char *screenshotmenucmd[] = {
+	"screenshot-menu", "-fn", dmenufont,
+	"-nb", col_black, "-nf", col_white, "-sb", col_white, "-sf", col_black, NULL
+};
 
 static const char *upvol[]   = { "amixer", "set", "Master", "300+",     NULL };
 static const char *downvol[] = { "amixer", "set", "Master", "300-",     NULL };
@@ -71,8 +78,9 @@ static const char *brightnessdown[] = {"brightnessctl", "set", "5-", NULL };
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_p,      			spawn,          {.v = dmenucmd} },
+	{ MODKEY,                       XK_a,      			spawn,          {.v = audiomenucmd} },
 	{ MODKEY|ShiftMask,             XK_p,      			spawn,          {.v = powermenucmd} },
-	{ MODKEY,                       XK_s,      			spawn,          {.v = websearchcmd} },
+	{ MODKEY,                       XK_s,      			spawn,          {.v = screenshotmenucmd} },
 	{ MODKEY,                       XK_grave,  			spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_q, 	   			spawn,          {.v = browsercmd } },
 	{ 0,                       	XF86XK_MonBrightnessUp, 	spawn,      {.v = brightnessup } },
@@ -129,4 +137,3 @@ static const Button buttons[] = {
 	{ ClkTagBar,            MODKEY,         Button1,        tag,            {0} },
 	{ ClkTagBar,            MODKEY,         Button3,        toggletag,      {0} },
 };
-
