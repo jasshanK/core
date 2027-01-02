@@ -39,6 +39,7 @@
     nmap
 
     inputs.herdr.packages.${system}.default
+    (callPackage ./pkgs/herdr-core.nix { })
     libnotify # Herdr's Linux desktop notifications use notify-send.
 
     (pkgs.writeShellScriptBin "settings-sound" "exec ${pkgs.pavucontrol}/bin/pavucontrol \"$@\"")

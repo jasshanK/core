@@ -1,6 +1,28 @@
+{ lib, pkgs, pkgsUnstable, ... }:
 {
   environment.etc."opencode/skills/herdr-worktrees/SKILL.md".source =
     ./skills/herdr-worktrees/SKILL.md;
+
+  environment.etc."opencode/skills/herdr-core/SKILL.md".source =
+    ./skills/herdr-core/SKILL.md;
+
+  environment.systemPackages = [
+    (pkgs.writeShellApplication {
+      name = "opencode-core";
+      runtimeInputs = [ pkgs.jq ];
+      text = ''
+        cliConfig="''${OPENCODE_CLI_CONFIG_CONTENT:-}"
+        if [[ -z "$cliConfig" ]]; then
+          cliConfig='{}'
+        fi
+        OPENCODE_CLI_CONFIG_CONTENT=$(jq -c '.experimental["terminal-results"] = true' <<< "$cliConfig")
+        export OPENCODE_CLI_CONFIG_CONTENT
+
+        # The private server inherits this Core terminal's HC_* variables.
+        exec ${lib.getExe pkgsUnstable.opencode} --standalone "$@"
+      '';
+    })
+  ];
 
   environment.etc."opencode/opencode.json".text = builtins.toJSON {
     "$schema" = "https://opencode.ai/config.json";

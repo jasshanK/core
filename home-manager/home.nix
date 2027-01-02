@@ -2,7 +2,6 @@
   pkgs,
   config,
   lib,
-  inputs,
   ...
 }:
 let
@@ -31,6 +30,7 @@ in
     ./neovim.nix
     ./firefox.nix
     ./dunst.nix
+    ./herdr.nix
     ./user_packages.nix
   ];
 
@@ -62,31 +62,6 @@ in
   };
 
   programs.home-manager.enable = true;
-
-  xdg.configFile."herdr/config.toml".text = ''
-    onboarding = false
-
-    [ui]
-    tab_bar_position = "bottom"
-
-    [ui.sidebar.agents]
-    rows = [["state_icon", "workspace", "tab"], ["agent", "state_text"]]
-
-    [ui.sidebar.spaces]
-    rows = [["state_icon", "workspace"], ["branch", "git_status"]]
-
-    [ui.toast]
-    delivery = "system"
-
-    [ui.sound]
-    enabled = true
-  '';
-
-  # Herdr 0.9.4 installs into ~/.config/opencode and merges existing preferences.
-  home.activation.herdrOpenCode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg "${config.home.homeDirectory}/.config/opencode"}
-    run ${lib.getExe inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default} integration install opencode
-  '';
 
   # Keep cli.json writable so OpenCode can still toggle the sidebar.
   home.activation.openCodeSidebar = lib.hm.dag.entryAfter [ "herdrOpenCode" ] ''
