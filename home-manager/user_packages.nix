@@ -63,5 +63,7 @@
    prusa-slicer
    discord
    opencode
+   tuicr
+   gh
  ]);
 }
