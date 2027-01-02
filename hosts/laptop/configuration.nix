@@ -15,6 +15,7 @@
     ./../../nixos/fonts.nix
     ./../../nixos/user.nix
     ./../../nixos/desktop.nix
+    ./../../nixos/herdr-app.nix
     ./../../nixos/opencode.nix
     ./../../nixos/system_packages.nix
     ./../../nixos/steam.nix

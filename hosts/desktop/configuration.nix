@@ -15,6 +15,7 @@
     ./../../nixos/fonts.nix
     ./../../nixos/user.nix
     ./../../nixos/desktop.nix
+    ./../../nixos/herdr-app.nix
     ./../../nixos/opencode.nix
     ./../../nixos/system_packages.nix
     ./../../nixos/steam.nix
@@ -36,12 +37,6 @@
 
   # Keep Herdr Core reachable after logging out of the desktop session.
   users.users.jasshank.linger = true;
-
-  environment.systemPackages = [
-    (pkgs.callPackage ../../nixos/pkgs/herdr-app.nix {
-      herdr-core = pkgs.callPackage ../../nixos/pkgs/herdr-core.nix { };
-    })
-  ];
 
   networking.networkmanager.enable = true;
 
